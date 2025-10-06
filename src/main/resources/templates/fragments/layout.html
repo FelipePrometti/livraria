@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Layout Base</title>
+</head>
+<body style="background-color: #121212; color: #e0e0e0; font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0;">
+
+<!-- ===== HEADER ===== -->
+<header style="background-color: #1e1e1e; border-bottom: 2px solid #4fc3f7; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); padding: 15px 40px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100;">
+    <h1 style="color: #4fc3f7; font-size: 1.4em; letter-spacing: 1px; margin: 0;">📚 Livraria FIAP</h1>
+    <nav style="display: flex; align-items: center;">
+        <a th:href="@{/autores}" style="color: #bdbdbd; margin: 0 15px; font-weight: 500; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='#4fc3f7'" onmouseout="this.style.color='#bdbdbd'">Autores</a>
+        <a th:href="@{/editoras}" style="color: #bdbdbd; margin: 0 15px; font-weight: 500; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='#4fc3f7'" onmouseout="this.style.color='#bdbdbd'">Editoras</a>
+        <a th:href="@{/livros}" style="color: #bdbdbd; margin: 0 15px; font-weight: 500; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='#4fc3f7'" onmouseout="this.style.color='#bdbdbd'">Livros</a>
+    </nav>
+</header>
+
+<!-- ===== CONTEÚDO ===== -->
+<main th:fragment="content" style="padding: 30px 20px;">
+    <!-- Conteúdo das páginas -->
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer th:fragment="footer" style="background-color: #1e1e1e; border-top: 2px solid #333; text-align: center; padding: 20px 0; margin-top: 60px; color: #8d8d8d; font-size: 0.9em; box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.4);">
+    <p style="margin: 0;">© <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}"></span> Livraria FIAP. Todos os direitos reservados.
+        <a href="https://www.fiap.com.br" target="_blank" style="color: #4fc3f7; margin-left: 10px; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">FIAP</a>
+    </p>
+</footer>
+
+</body>
+</html>

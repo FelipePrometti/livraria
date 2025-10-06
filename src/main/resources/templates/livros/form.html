@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário de Livro</title>
+</head>
+<body style="background-color: #121212; color: #e0e0e0; font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0;">
+
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main style="max-width: 600px; margin: 40px auto; padding: 25px; background-color: #1e1e1e; border-radius: 10px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);">
+    <h1 style="font-size: 1.8em; color: #4fc3f7; margin-bottom: 25px; text-align: center;" th:text="${livro.id == null ? 'Novo Livro' : 'Editar Livro'}"></h1>
+
+    <form th:action="@{/livros}" th:object="${livro}" method="post">
+        <input type="hidden" th:field="*{id}" />
+
+        <div style="margin-bottom: 20px;">
+            <label for="titulo" style="display: block; margin-bottom: 6px; font-weight: 500;">Título</label>
+            <input type="text" id="titulo" th:field="*{titulo}" required style="width: 100%; padding: 10px; background-color: #2a2a2a; border: 1px solid #444; border-radius: 6px; color: #fff;" />
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="isbn" style="display: block; margin-bottom: 6px; font-weight: 500;">ISBN</label>
+            <input type="text" id="isbn" th:field="*{isbn}" required style="width: 100%; padding: 10px; background-color: #2a2a2a; border: 1px solid #444; border-radius: 6px; color: #fff;" />
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="autor" style="display: block; margin-bottom: 6px; font-weight: 500;">Autor</label>
+            <select id="autor" th:field="*{autor}" required style="width: 100%; padding: 10px; background-color: #2a2a2a; border: 1px solid #444; border-radius: 6px; color: #fff;">
+                <option value="">Selecione um Autor</option>
+                <option th:each="autorOpt : ${autores}" th:value="${autorOpt.id}" th:text="${autorOpt.nome}"></option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="editora" style="display: block; margin-bottom: 6px; font-weight: 500;">Editora</label>
+            <select id="editora" th:field="*{editora}" required style="width: 100%; padding: 10px; background-color: #2a2a2a; border: 1px solid #444; border-radius: 6px; color: #fff;">
+                <option value="">Selecione uma Editora</option>
+                <option th:each="editoraOpt : ${editoras}" th:value="${editoraOpt.id}" th:text="${editoraOpt.nome}"></option>
+            </select>
+        </div>
+
+        <div style="text-align: center;">
+            <button type="submit" style="padding: 10px 18px; background-color: #81c784; color: #000; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">
+                Salvar
+            </button>
+            <a th:href="@{/livros}" style="margin-left: 15px; color: #b0b0b0; text-decoration: none;">Cancelar</a>
+        </div>
+    </form>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>

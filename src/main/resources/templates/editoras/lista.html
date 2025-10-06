@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Editoras</title>
+</head>
+<body style="background-color: #121212; color: #e0e0e0; font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0;">
+
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main style="max-width: 900px; margin: 50px auto; padding: 30px; background-color: #1e1e1e; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);">
+    <h1 style="font-size: 2em; color: #4fc3f7; margin-bottom: 25px; text-align: center;">Gestão de Editoras</h1>
+
+    <p style="text-align: center; margin-bottom: 30px;">
+        <a th:href="@{/editoras/novo}" style="display: inline-block; padding: 10px 22px; background-color: #4fc3f7; color: #000; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s;" onmouseover="this.style.backgroundColor='#81d4fa'" onmouseout="this.style.backgroundColor='#4fc3f7'">
+            + Nova Editora
+        </a>
+    </p>
+
+    <table style="width: 100%; border-collapse: collapse; border-radius: 8px; overflow: hidden;">
+        <thead>
+        <tr style="background-color: #2a2a2a;">
+            <th style="padding: 12px; text-align: left;">ID</th>
+            <th style="padding: 12px; text-align: left;">Nome</th>
+            <th style="padding: 12px; text-align: left;">Cidade</th>
+            <th style="padding: 12px; text-align: left;">Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="editora : ${editoras}" style="border-bottom: 1px solid #2c2c2c;" onmouseover="this.style.backgroundColor='#1f1f1f'" onmouseout="this.style.backgroundColor=''">
+            <td style="padding: 10px;" th:text="${editora.id}"></td>
+            <td style="padding: 10px;" th:text="${editora.nome}"></td>
+            <td style="padding: 10px;" th:text="${editora.cidade}"></td>
+            <td style="padding: 10px;">
+                <a th:href="@{/editoras/editar/{id}(id=${editora.id})}" style="color: #81c784; text-decoration: none; margin-right: 15px; font-weight: 500;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Editar</a>
+                <a th:href="@{/editoras/deletar/{id}(id=${editora.id})}" style="color: #e57373; text-decoration: none; font-weight: 500;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'" onclick="return confirm('Tem certeza que deseja deletar?');">Excluir</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>
